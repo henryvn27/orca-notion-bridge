@@ -1,0 +1,20 @@
+{
+  "id": "orca-notion-bridge",
+  "name": "ORCA Notion Bridge",
+  "repo": "https://github.com/henryvn27/orca-notion-bridge",
+  "description": "Notion payloads, outbox sync, adapter contract, and local fallback handoffs.",
+  "category": "integration",
+  "install": {
+    "git": "git clone https://github.com/henryvn27/orca-notion-bridge.git"
+  },
+  "verify": "test -x scripts/orca-notion-sync-adapter.sh && ruby -rjson -e \"ARGV.each { |p| JSON.parse(File.read(p)) }\" scripts/fixtures/notion/*.json",
+  "dependencies": [],
+  "conflicts": [],
+  "provides": [
+    "notion-sync",
+    "notion-outbox",
+    "tracker-handoff"
+  ],
+  "license": "MIT",
+  "source": "Extracted from ORCA so ORCA can become a manager/catalog layer."
+}
